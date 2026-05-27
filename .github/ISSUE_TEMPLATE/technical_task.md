@@ -1,7 +1,7 @@
 ---
 name: "Technical Task"
 about: "Engineering work with no direct user-facing outcome (infrastructure, refactoring, spike)"
-title: "[TECH] "
+title: "[TECH] (area) "
 labels: technical-task
 assignees: ''
 ---

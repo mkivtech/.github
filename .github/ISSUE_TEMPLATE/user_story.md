@@ -1,7 +1,7 @@
 ---
 name: "User Story"
 about: "A deliverable unit of value expressed from a user's perspective (Scrum / DSDM / SAFe)"
-title: "[STORY] As a <role>, I want <goal>"
+title: "[STORY] (capability) <role> can <action>"
 labels: user-story
 assignees: ''
 ---

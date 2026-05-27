@@ -1,7 +1,7 @@
 ---
 name: "Feature / Epic"
 about: "A significant new capability that will be broken into user stories"
-title: "[EPIC] "
+title: "[EPIC] (capability) "
 labels: epic, enhancement
 assignees: ''
 ---
