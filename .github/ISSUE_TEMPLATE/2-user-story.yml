@@ -1,0 +1,75 @@
+name: User story
+description: A deliverable unit of user value with testable acceptance criteria.
+title: "[Feature] (scope) "
+type: Feature
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title shape: `[Feature] (scope) <role> can <action>`, for example `[Feature] (reports) Manager can export a monthly summary`.
+        The full "As a… I want… so that…" goes in the body below, not in the title.
+        Size, estimate and dates are set in the project, not here. If this story belongs to an epic, add it to the epic as a sub-issue.
+
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: |
+        As a **…**,
+        I want **…**,
+        so that **…**.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: Suggested MoSCoW priority
+      description: The triager confirms it and applies the matching label.
+      options:
+        - Must have
+        - Should have
+        - Could have
+        - "Won't have this time"
+
+  - type: textarea
+    id: value
+    attributes:
+      label: Why it matters
+      description: Optional. Who benefits and what changes for them.
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Given …, when …, then …
+        - [ ] Given …, when …, then …
+        - [ ] Edge case: …
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of Done
+      value: |
+        - [ ] Code reviewed and approved
+        - [ ] Automated tests written and passing
+        - [ ] Acceptance criteria verified by the product owner
+        - [ ] No known defects introduced
+        - [ ] Documentation updated if applicable
+        - [ ] Deployed to a test or demo environment
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Optional. What this story deliberately does not cover.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Technical notes, risks and dependencies
+      description: Optional. Link blockers as #123.
