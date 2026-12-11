@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Project documentation
-    url: https://your-docs-site.com
-    about: Check the docs before raising an issue
+  - name: How to use these issue forms
+    url: https://github.com/mkivtech/.github/blob/main/docs/using-issue-templates.md
+    about: Which form to pick, how to fill it in, and what happens after you file it.
+  - name: Issue title convention
+    url: https://github.com/mkivtech/.github/blob/main/docs/issue-title-convention.md
+    about: "The [Type] (scope) Short imperative description title shape, with examples."

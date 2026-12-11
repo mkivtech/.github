@@ -1,0 +1,82 @@
+name: Technical task
+description: Engineering work with no direct user-facing outcome, such as infrastructure, refactoring, a spike or ops work.
+title: "[Task] (scope) "
+type: Task
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title shape: `[Task] (scope) Short imperative description`, 60 characters at most.
+        Write it for a competent engineer with no context. Short prose is fine in each box.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of work
+      options:
+        - Infrastructure
+        - Refactor
+        - Spike / research
+        - DevOps / CI
+        - Security
+        - Performance
+        - Tech debt
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: Why this is needed now, and what it enables or unblocks (link issues as #123).
+    validations:
+      required: true
+
+  - type: textarea
+    id: ask
+    attributes:
+      label: Ask
+      description: What needs to be done.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: How we will know it is finished. Prose or a short checklist.
+    validations:
+      required: true
+
+  - type: input
+    id: spike-question
+    attributes:
+      label: Spike question
+      description: Spikes only. The question the spike must answer. The output is a decision, not production code.
+
+  - type: input
+    id: spike-timebox
+    attributes:
+      label: Spike timebox
+      description: Spikes only.
+      placeholder: e.g. 2 days
+
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: Suggested MoSCoW priority
+      description: The triager confirms it and applies the matching label.
+      options:
+        - Must have
+        - Should have
+        - Could have
+        - "Won't have this time"
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, unknowns and dependencies
+      description: Optional.

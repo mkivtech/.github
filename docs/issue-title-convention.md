@@ -3,29 +3,41 @@
 All issues across mkivtech repos follow one pattern:
 
 ```
-[TYPE] (scope) Short imperative description
+[Type] (scope) Short imperative description
 ```
+
+For how to choose and fill in a form, see [Using the issue forms](using-issue-templates.md).
 
 ## Components
 
-### `[TYPE]` — required, uppercase, square brackets
+### `[Type]`: required, square brackets, matches the issue type
 
-Always one of:
+The prefix is the name of the issue's GitHub **issue type**, written exactly as the type is named:
 
-| Tag | Template | Use for |
-|---|---|---|
-| `[BUG]` | bug_report.md | Something is not working as expected |
-| `[EPIC]` | feature_request.md | A significant new capability that will be broken into user stories |
-| `[TECH]` | technical_task.md | Engineering work with no direct user-facing outcome (infrastructure, refactoring, spike) |
-| `[STORY]` | user_story.md | A deliverable unit of value from a user's perspective |
+| Prefix | Issue type | Form | Use for |
+|---|---|---|---|
+| `[Bug]` | Bug | Bug report | Something is not working as expected |
+| `[Feature]` | Feature | User story | A deliverable unit of user value |
+| `[Task]` | Task | Technical task | Engineering work with no direct user-facing outcome (infrastructure, refactoring, spike, ops) |
+| `[Epic]` | Epic | Epic | A significant outcome delivered through sub-issues |
 
-The four templates auto-populate this prefix when you start a new issue from the GitHub UI.
+Each form pre-fills the prefix and sets the issue type for you. If you create an issue another way
+(blank issue, CLI, "Create sub-issue"), set the type in the issue sidebar and use the matching prefix.
 
-### `(scope)` — optional but encouraged
+### Why keep a prefix when the issue has a type?
 
-A short component, module, or area indicator in parentheses. Lowercase, kebab-case.
+The issue type is shown in the GitHub web interface, but not in notification email subjects. The
+visible prefix still earns its space in email and in any list that shows only the title. Making the
+prefix match the type name means there is one vocabulary, not two.
 
-Examples: `(wallpaper)`, `(knox)`, `(settings)`, `(ci)`, `(docs)`, `(provisioning)`, `(spike)`
+Revisit dropping the prefix once every new issue carries a type and the team relies on type
+filters (`type:Bug`) rather than titles.
+
+### `(scope)`: optional but encouraged
+
+A short component, module or area in parentheses. Lowercase, kebab-case.
+
+Examples: `(sync)`, `(settings)`, `(auth)`, `(ci)`, `(build)`, `(docs)`, `(spike)`
 
 When to include it:
 - Multi-module repos where the title alone doesn't tell you which area the issue touches
@@ -35,7 +47,8 @@ When to omit it:
 - Genuinely repo-wide work that touches everything
 - Tiny repos where every issue is "the app"
 
-Borrowed from the Conventional Commits ecosystem (`feat(parser): add array support`). Familiar to anyone who has worked with conventional commits, semantic-release, or modern monorepo tooling.
+Borrowed from the Conventional Commits ecosystem (`feat(parser): add array support`). Familiar to
+anyone who has worked with conventional commits, semantic-release, or modern monorepo tooling.
 
 ### Short imperative description
 
@@ -49,50 +62,65 @@ Borrowed from the Conventional Commits ecosystem (`feat(parser): add array suppo
 ### Good
 
 ```
-[BUG] (wallpaper) Renders wrong classification on lock screen
-[BUG] (knox) License callback fires twice on activation
-[EPIC] (provisioning) Bulk-enrol devices from CSV
-[TECH] (build) Migrate Gradle to version catalogs
-[TECH] (spike) Investigate AIDL access to IDeviceInfo.getSerialNumber
-[STORY] (wallpaper) Operator can preview classification before deploy
-[STORY] (provisioning) Field tech can resume an interrupted enrolment
+[Bug] (sync) Duplicate records after offline edit
+[Bug] (auth) Session expires during long form entry
+[Epic] (offline) Full offline mode with background sync
+[Task] (build) Migrate Gradle to version catalogs
+[Task] (spike) Evaluate on-device database options
+[Feature] (reports) Manager can export a monthly summary
+[Feature] (onboarding) New user can resume an interrupted setup
 ```
 
 ### Bad
 
 | Title | Why it's bad |
 |---|---|
-| `Wallpaper broken` | No prefix, no scope, no specifics |
-| `[BUG] The app crashed when I tapped a thing.` | Trailing period, vague description |
-| `[BUG] (Wallpaper) (Classification) (LockScreen) Multiple scopes confuse readers` | One scope only, pick the primary area |
-| `[EPIC] Add stuff` | No scope, no capability statement |
-| `[TECH] Refactor` | No scope, no verb-object |
-| `[STORY] As an operator, I want to preview the classification on the wallpaper before deploying it so that I don't push the wrong marking` | 145 chars, unreadable in list view. The "As a / I want / so that" Connextra format goes in the body, not the title |
+| `Sync broken` | No prefix, no scope, no specifics |
+| `[Bug] The app crashed when I tapped a thing.` | Trailing period, vague description |
+| `[Bug] (Sync) (Offline) (Database) Multiple scopes confuse readers` | One scope only, pick the primary area |
+| `[Epic] Add stuff` | No scope, no capability statement |
+| `[Task] Refactor` | No scope, no verb-object |
+| `[BUG] (sync) Duplicate records after offline edit` | Old upper-case prefix; use the type name `[Bug]` |
+| `[Feature] As a manager, I want to export a monthly summary of activity so that I can report to the board without manual work` | Far too long for any list view. The "As a / I want / so that" Connextra format goes in the body, not the title |
 
-## Specifically on `[STORY]` titles
+## User stories: title vs body
 
-The user_story template body requires the full Connextra format (`As a [role], I want [goal], so that [benefit]`). The title carries a declarative compression of the same idea using the `<role> can <action>` pattern. Both shapes are present in the issue, but each lives where it's most useful:
+The User story form asks for the full Connextra format in the body (`As a [role], I want [goal],
+so that [benefit]`). The title carries a declarative compression of the same idea using the
+`<role> can <action>` pattern. Both shapes are present in the issue, each where it is most useful:
 
 - **Title**: short, scannable, fits in the GitHub list view and email subjects
-- **Body**: full Connextra triple plus acceptance criteria plus story points
+- **Body**: full Connextra triple plus acceptance criteria and Definition of Done
 
-This split is the recommended practice per Mountain Goat Software, the Agile Alliance, and Crisp ("As a, I want, So that Considered Harmful"). Connextra in titles produces titles too long to read in any list view.
+This split is the recommended practice per Mountain Goat Software, the Agile Alliance, and Crisp
+("As a, I want, So that Considered Harmful"). Connextra in titles produces titles too long to read in
+any list view.
 
 ## Migration policy
 
-The new convention applies to **issues filed from today**. Existing issues with non-conforming titles are not bulk-retitled. The cost (notification spam, broken in-body references, cross-repo link rot) exceeds the cosmetic benefit. Existing issues live out their lifecycle with their current titles.
+The convention applies to **issues filed from the date it changes**. Existing issues with
+non-conforming titles, including the earlier upper-case prefixes (`[BUG]`, `[EPIC]`, `[TECH]`,
+`[STORY]`), are not bulk-retitled. The cost (notification spam, broken in-body references,
+cross-repo link rot) exceeds the cosmetic benefit. Existing issues live out their lifecycle with
+their current titles.
 
-Case-by-case retitling of a high-traffic existing epic is acceptable when the new title materially helps triage; do it with a comment explaining the change.
+Case-by-case retitling of a high-traffic existing epic is acceptable when the new title materially
+helps triage; do it with a comment explaining the change.
+
+Setting the issue **type** on an existing issue does not send title-change noise and is encouraged
+when you touch an issue anyway.
 
 ## Enforcement (deferred)
 
-A GitHub Action regex enforcer can be added later once the convention has been in routine use for a sprint or two. The pattern would be:
+A GitHub Action regex enforcer can be added later once the convention has been in routine use for a
+sprint or two. The pattern would be:
 
 ```
-^\[(BUG|EPIC|TECH|STORY)\]( \([a-z0-9-]+\))? \S.+$
+^\[(Bug|Feature|Task|Epic)\]( \([a-z0-9-]+\))? \S.+$
 ```
 
-Not adding this now. Premature automation creates more friction than it removes; let the convention bed in through normal practice first.
+Not adding this now. Premature automation creates more friction than it removes; let the convention
+bed in through normal practice first.
 
 ## Why this shape
 
@@ -107,6 +135,9 @@ Research summary supporting the recommendation:
 | Agile Alliance | User Story Template is a body convention, not a title format |
 | Atlassian community / The Jira Guy | Short `[scope] verb-object` is the real-world consensus |
 | Conventional Commits v1.0.0 | `type(scope): description` shape; widely adopted |
-| GitHub Docs | Recommends `[Type]:` style prefix in template `title:` field |
+| GitHub Docs | Templates can pre-fill a `title` prefix and set an issue `type` |
 
-Kubernetes, VS Code, and Rails drop bracket prefixes because they have rich label automation (CODEOWNERS, SIG bots, area routing). mkivtech is a smaller org without that automation today, so the visible bracket prefix earns its space in email subjects and the GitHub mobile list view. Revisit when the team grows past ~15 active contributors.
+Large open-source projects such as Kubernetes, VS Code and Rails drop bracket prefixes because they
+have rich label automation (CODEOWNERS, bots, area routing). mkivtech is a smaller org without that
+automation today, so the visible prefix earns its space in email subjects and the mobile list view.
+Revisit when the team grows past about 15 active contributors.

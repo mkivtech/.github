@@ -1,0 +1,108 @@
+name: Bug report
+description: Something is not working as expected.
+title: "[Bug] (scope) "
+type: Bug
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title shape: `[Bug] (scope) Short imperative description`, 60 characters at most.
+        Priority, size and dates are set in the project during triage, not here.
+
+        **Before pasting anything, remove secrets, tokens, passwords, personal data and device identifiers.**
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw, including the exact error message if there was one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps that shows the problem.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        Fill in what applies and delete the rest.
+        Installed or deployed how: for example app store, managed install, sideloaded, debug build, or server deployment.
+      value: |
+        - Platform and device model:
+        - OS and version:
+        - App or service version / build:
+        - Installed or deployed how:
+        - Account, role or configuration:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How bad is the impact when it happens? Priority is decided separately in triage.
+      options:
+        - "Critical: crash, data loss or security impact, no workaround"
+        - "High: a major function is broken, no reasonable workaround"
+        - "Medium: a function is impaired, a workaround exists"
+        - "Low: cosmetic or minor"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frequency
+      options:
+        - Always
+        - Often
+        - Sometimes
+        - Once so far
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, recordings or logs
+      description: Drag files in or paste text. Trim logs to the relevant part.
+
+  - type: textarea
+    id: cause
+    attributes:
+      label: Possible cause
+      description: Optional. Any idea where the problem is.
+
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Fix is done when
+      value: |
+        - [ ] The steps to reproduce no longer show the defect
+        - [ ] A regression test covers it
+        - [ ] No related functionality is broken
+        - [ ] The fix is verified by the reporter or a tester
+
+  - type: textarea
+    id: related
+    attributes:
+      label: Related issues
+      description: Optional. Link related or blocking issues as #123.

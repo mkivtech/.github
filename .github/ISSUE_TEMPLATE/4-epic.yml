@@ -1,0 +1,73 @@
+name: Epic
+description: A significant outcome delivered through several sub-issues (stories, tasks and bugs).
+title: "[Epic] (scope) "
+type: Epic
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Title shape: `[Epic] (scope) Short capability statement`, 60 characters at most.
+
+        An epic is a parent issue. After filing it, use **Create sub-issue** or **Add existing issue** in its Sub-issues section for each slice of work.
+        GitHub then shows progress on the epic. There is no need to keep a checklist of linked issues.
+        Size and target dates are set in the project, not here.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What is wrong or missing today, and for whom.
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome and proposed approach
+      description: What will be true when this is done, and the high-level approach.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: Suggested MoSCoW priority
+      description: The triager confirms it and applies the matching label.
+      options:
+        - Must have
+        - Should have
+        - Could have
+        - "Won't have this time"
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: High-level acceptance criteria
+      value: |
+        - [ ] …
+        - [ ] …
+
+  - type: textarea
+    id: slices
+    attributes:
+      label: Planned slices
+      description: Optional. A rough list of the stories and tasks you expect. Create each one as a sub-issue.
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Optional. What this epic deliberately does not cover.
+
+  - type: textarea
+    id: considerations
+    attributes:
+      label: Design, UX and technical considerations
+      description: Optional.
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Dependencies and risks
+      description: Optional. Include any hard external deadline and why it exists.
