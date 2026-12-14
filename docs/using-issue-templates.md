@@ -191,8 +191,9 @@ Two separate questions, two separate scales:
 
 - **Priority: when will we do it?** Use MoSCoW labels: `must-have`, `should-have`, `could-have`,
   `wont-have` (won't have *this time*).
-- **Severity: how bad is the impact?** Bugs only, using severity labels (critical, high, medium,
-  low). A severe bug is not automatically a high priority, and the reverse.
+- **Severity: how bad is the impact?** Bugs only, using `severity: critical`, `severity: high`,
+  `severity: medium` or `severity: low`. A severe bug is not automatically a high priority, and the
+  reverse. Don't put severity labels on stories, tasks or epics.
 
 Other useful labels:
 
@@ -203,12 +204,13 @@ Other useful labels:
 | `demo-feedback` | Surfaced by a demo or trial |
 | `documentation` | Improvements or additions to documentation |
 
-**The issue type replaces type labels.** Labels such as `bug`, `enhancement`, `epic`,
-`technical-task` and `user-story` describe the same thing as the issue type. Older issues still
-carry them, but you don't need to add them to new issues.
+**There are no type labels.** The issue type (Bug, Feature, Task, Epic) says what kind of issue it
+is, so labels such as `bug`, `enhancement` or `technical-task` are not used. Filter with `type:Bug`
+instead of `label:bug`.
 
-Labels are defined separately in each repository. If a label mentioned here doesn't exist in a
-repository yet, ask a maintainer to add it.
+Every repository uses the same twelve labels: the four MoSCoW labels, the four `severity:` labels,
+`needs-triage`, `release-blocker`, `demo-feedback` and `documentation`. Labels are defined separately
+in each repository, so ask a maintainer before adding a new one, and add it to every repository.
 
 ## 9. Pull requests and closing issues
 
@@ -243,6 +245,15 @@ In a project view you can also filter by `parent-issue:owner/repo#42` to see one
 - **Blank issues**: people with Write access or above see an extra **Blank issue** option marked
   "Maintainers only". Use it sparingly, and set the issue type and title prefix by hand.
 - **Command line**: `gh issue create --web` opens the form chooser in your browser.
+  Issues created with `gh issue create` without `--web` get **no issue type**, because the form is
+  not used. Set the type straight after creating the issue, in the sidebar or with:
+
+  ```sh
+  gh api -X PATCH repos/OWNER/REPO/issues/123 -f type=Task
+  ```
+
+  The same applies to issues created by scripts or other tools through the API: pass `type` when
+  creating or updating the issue.
 - **Direct link to a form**: add `?template=` and the file name to the new-issue URL, for example
   `…/issues/new?template=1-bug-report.yml`. Useful in docs and chat messages.
 
